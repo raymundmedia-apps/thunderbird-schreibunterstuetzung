@@ -3,6 +3,7 @@
 Der Dienst nimmt nur strukturierte Korrekturanfragen für die drei Bearbeitungsarten entgegen und nutzt dafür das Modell GPT‑6 Luna über die OpenAI Responses API. Der OpenAI-Schlüssel bleibt als Secret im Hosting. Nutzer geben im Add-on je einen separaten, widerrufbaren Zugangscode ein. Der Zugangscode gewährt nur Zugriff auf die Korrekturfunktion und deren begrenztes Tageskontingent.
 
 ## Hosting
+
 - Python 3.9 oder neuer und ein produktiver WSGI-Server mit persistentem, privat beschreibbarem Datenverzeichnis. Innerhalb des Repository-Ordners startet beispielsweise Gunicorn mit dem Befehl `gunicorn 'gateway.service:create_app_from_env()' --timeout 100`. Gunicorn ist separat im Hosting zu installieren.
 - Ein HTTPS-Reverse-Proxy mit gültigem Zertifikat stellt `POST /v1/revise` öffentlich bereit. Er lässt `Authorization` und Thunderbird-Anfragen an den WSGI-Dienst durch. Das Backend bleibt hinter dem Proxy. Richte eine Eingangsgrenze von 48.000 Byte sowie Zeit- und Verbindungsgrenzen im Proxy ein und deaktiviere das Protokollieren von Anfrage- und Antwortinhalten einschließlich Authorization-Headern.
 - Setze im Hosting `OPENAI_API_KEY` als Secret für ein OpenAI-API-Projekt mit aktivierter API-Abrechnung. Die Abrechnung erfolgt über dieses Projekt.
