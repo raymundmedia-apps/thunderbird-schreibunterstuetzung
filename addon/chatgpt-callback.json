@@ -1,0 +1,25 @@
+[
+  {
+    "namespace": "chatgptCallback",
+    "functions": [
+      {
+        "name": "start",
+        "type": "function",
+        "async": true,
+        "parameters": [{"name": "state", "type": "string"}]
+      },
+      {
+        "name": "wait",
+        "type": "function",
+        "async": true,
+        "parameters": [{"name": "state", "type": "string"}]
+      },
+      {
+        "name": "close",
+        "type": "function",
+        "async": true,
+        "parameters": [{"name": "state", "type": "string"}]
+      }
+    ]
+  }
+]

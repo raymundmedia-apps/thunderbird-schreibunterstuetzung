@@ -1,0 +1,64 @@
+{
+  "manifest_version": 3,
+  "name": "Schreibunterstützung mit ChatGPT",
+  "version": "1.0",
+  "description": "Entwirf, korrigiere und überarbeite E-Mails mit ChatGPT direkt in Thunderbird.",
+  "homepage_url": "https://apps.raymundmedia.de/ki-textunterstuetzung/",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "schreibhilfe@raymundmedia.de",
+      "strict_min_version": "140.0",
+      "strict_max_version": "162.*"
+    }
+  },
+  "permissions": [
+    "compose",
+    "scripting",
+    "storage",
+    "menus"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src https:"
+  },
+  "host_permissions": [
+    "https://auth.openai.com/*",
+    "https://api.openai.com/*"
+  ],
+  "icons": {
+    "32": "icon-32.png",
+    "64": "icon-64.png"
+  },
+  "compose_action": {
+    "default_title": "Schreibunterstützung mit ChatGPT",
+    "default_label": "Schreibunterstützung mit ChatGPT",
+    "default_icon": {
+      "32": "icon-32.png",
+      "64": "icon-64.png"
+    },
+    "default_popup": "popup.html"
+  },
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "experiment_apis": {
+    "chatgptVault": {
+      "schema": "chatgpt-vault.json",
+      "parent": {
+        "scopes": ["addon_parent"],
+        "paths": [["chatgptVault"]],
+        "script": "chatgpt-vault.js"
+      }
+    },
+    "chatgptCallback": {
+      "schema": "chatgpt-callback.json",
+      "parent": {
+        "scopes": ["addon_parent"],
+        "paths": [["chatgptCallback"]],
+        "script": "chatgpt-callback.js"
+      }
+    }
+  },
+  "background": {
+    "page": "background.html"
+  }
+}

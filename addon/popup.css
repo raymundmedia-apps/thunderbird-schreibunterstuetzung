@@ -1,0 +1,67 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+:root {
+  color-scheme: light dark;
+  color: CanvasText;
+  background: Canvas;
+  font: menu;
+  font-size: 13px;
+  --border: color-mix(in srgb, CanvasText 28%, Canvas);
+  --muted: color-mix(in srgb, CanvasText 76%, Canvas);
+  --primary: #07599d;
+  --error: #9c2729;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --primary: #1466a9; --error: #ff9a94; }
+}
+body { width: 610px; margin: 0; }
+main { padding: 16px; }
+h1 { margin: 0 0 13px; font-size: 19px; }
+h2 { margin: 0 0 7px; font-size: 15px; }
+form { display: grid; gap: 7px; }
+label { font-weight: 600; }
+select, input, button, textarea {
+  min-height: 32px;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font: inherit;
+  color: CanvasText;
+  background: Canvas;
+}
+input, textarea { box-sizing: border-box; width: 100%; }
+textarea { display: block; margin-top: 6px; resize: vertical; max-height: 225px; }
+#connections .actions { margin-top: 6px; }
+summary { width: fit-content; cursor: pointer; }
+details { margin: 4px 0; }
+details label { display: block; margin: 8px 0 4px; }
+.note { color: var(--muted); line-height: 1.4; margin: 3px 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 3px; }
+button:not(:disabled) { cursor: pointer; }
+button.primary { background: var(--primary); border-color: var(--primary); color: white; }
+button:disabled, select:disabled { opacity: .55; }
+:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+#status { line-height: 1.45; margin: 9px 0 0; }
+#status:empty { display: none; }
+#status[data-error="true"] { color: var(--error); }
+section { margin-top: 13px; border-top: 1px solid var(--border); padding-top: 12px; }
+footer { margin-top: 13px; }
+footer a { color: LinkText; }
+pre {
+  margin: 5px 0 9px;
+  padding: 8px;
+  max-height: 172px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font: inherit;
+  line-height: 1.4;
+}
+
+button.configure { margin: 10px 0 0; }
+body.settings { max-width: 100%; margin: 24px auto; }
+body.settings form { gap: 9px; }
+
+[hidden] { display: none !important; }
+.comparison { display: grid; gap: 12px; }

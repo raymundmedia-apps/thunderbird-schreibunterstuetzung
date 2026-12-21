@@ -1,0 +1,11 @@
+[
+  {
+    "namespace": "chatgptVault",
+    "functions": [
+      {"name": "read", "type": "function", "async": true, "parameters": []},
+      {"name": "save", "type": "function", "async": true, "parameters": [
+        {"name": "credentials", "type": "string"}
+      ]}
+    ]
+  }
+]

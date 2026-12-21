@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schreibunterstützung mit ChatGPT</title>
+  <link rel="stylesheet" href="popup.css">
+  <script defer src="revision.js"></script>
+  <script defer src="popup.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Schreibunterstützung mit ChatGPT</h1>
+    <form id="review">
+      <label id="scope-label" for="scope">Textbereich</label>
+      <select id="scope" aria-describedby="protected-content" disabled>
+        <option value="all">Gesamter eigener E-Mail-Text</option>
+        <option value="selection" disabled>Nur markierter Text</option>
+      </select>
+      <p class="note" id="protected-content">Erkannte Zitate, Weiterleitungen und Signaturen werden ausgelassen.</p>
+      <label for="mode">Bearbeitung</label>
+      <select id="mode" aria-describedby="automatic-spelling">
+        <option value="spelling">Rechtschreibung und Grammatik</option>
+        <option value="polish" selected>Text verbessern</option>
+        <option value="rewrite">Text umformulieren</option>
+        <option value="draft">E-Mail entwerfen</option>
+      </select>
+      <p class="note" id="automatic-spelling">Alle Bearbeitungsarten prüfen Rechtschreibung, Grammatik und Zeichensetzung.</p>
+      <div id="revision-input" hidden>
+        <label for="revision-instruction">Eigene Anweisung (optional)</label>
+        <textarea id="revision-instruction" rows="3" maxlength="2000" placeholder="Kürze die Einleitung und formuliere die Bitte am Ende höflicher."></textarea>
+      </div>
+      <div id="draft-input" hidden>
+        <label for="instruction">Auftrag für die E-Mail</label>
+        <textarea id="instruction" rows="4" maxlength="4000" placeholder="Schreibe an Frau Berger eine höfliche E-Mail. Bitte sie, den Termin am Dienstag um 14 Uhr zu bestätigen."></textarea>
+      </div>
+      <label id="provider-label" for="provider" hidden>Verbindung</label>
+      <select id="provider" hidden></select>
+      <label id="account-model-label" for="account-model" hidden>Modell</label>
+      <select id="account-model" hidden></select>
+      <p class="note" id="disclosure">Verbindungen werden geprüft …</p>
+      <div class="actions">
+        <button id="generate" type="submit" class="primary" disabled>Vorschlag erstellen</button>
+        <button id="cancel" type="button" hidden>Abbrechen</button>
+      </div>
+      <details id="connections">
+        <summary>Verbindung verwalten</summary>
+        <div class="actions">
+          <button id="account-settings" type="button">ChatGPT-Konto einrichten</button>
+          <button id="configure" type="button">API-Verbindung separat einrichten</button>
+        </div>
+      </details>
+      <details>
+        <summary>Datenschutz bei der Textprüfung</summary>
+        <p class="note">Beim Überarbeiten sendet das Add-on den ausgewählten eigenen Text und eine eingegebene Anweisung an den gewählten Dienst. Beim Entwerfen wird nur dein Schreibauftrag übermittelt. Das Add-on legt keinen Chat in deinem ChatGPT-Verlauf an. Die Nutzung kann unter „Nutzung“ erscheinen.</p>
+        <p class="note">Die OpenAI-Anfragen verwenden <code>store: false</code>. OpenAI kann Inhalte und Metadaten dennoch vorübergehend zur Missbrauchsüberwachung aufbewahren.</p>
+      </details>
+    </form>
+    <p id="status" role="status" aria-live="polite"></p>
+    <section id="preview" aria-label="Textprüfung" hidden>
+      <div class="comparison">
+        <div>
+          <h2>Original</h2>
+          <pre id="original" tabindex="0"></pre>
+        </div>
+        <div id="proposalPanel" hidden>
+          <h2 id="proposalTitle">Vorschlag 1</h2>
+          <pre id="proposal" tabindex="0"></pre>
+          <button id="apply" type="button" class="primary">Vorschlag übernehmen</button>
+        </div>
+        <div id="anotherPanel" hidden>
+          <h2>Vorschlag 2</h2>
+          <pre id="anotherProposal" tabindex="0"></pre>
+          <button id="applyAnother" type="button" class="primary">Vorschlag 2 übernehmen</button>
+        </div>
+      </div>
+      <div class="actions" id="proposalActions" hidden>
+        <button id="discard" type="button">Verwerfen</button>
+      </div>
+    </section>
+    <section id="draft-preview" aria-label="E-Mail-Entwurf" hidden>
+      <h2>Vorgeschlagener Betreff</h2>
+      <p id="draft-subject"></p>
+      <h2>Vorgeschlagener E-Mail-Text</h2>
+      <pre id="draft-body" tabindex="0"></pre>
+      <button id="open-draft" class="primary" type="button">Als neuen Entwurf öffnen</button>
+    </section>
+    <footer>
+      <a id="support-development" href="https://www.paypal.com/cgi-bin/webscr?cmd=_donations&amp;business=renee%40raymund.de&amp;currency_code=EUR&amp;item_name=Schreibunterst%C3%BCtzung%20mit%20ChatGPT" rel="noreferrer">Entwicklung über PayPal unterstützen</a>
+    </footer>
+  </main>
+</body>
+</html>

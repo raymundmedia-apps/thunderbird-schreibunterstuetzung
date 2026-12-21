@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schreibunterstützung mit ChatGPT – API-Verbindung</title>
+  <link rel="stylesheet" href="popup.css">
+  <script defer src="revision.js"></script>
+  <script defer src="settings.js"></script>
+</head>
+<body class="settings">
+  <main>
+    <h1>API-Verbindung einrichten</h1>
+    <h2>Direkt mit der OpenAI-API verbinden</h2>
+    <form id="openai-settings">
+      <label for="openai-key">OpenAI-API-Schlüssel</label>
+      <input id="openai-key" type="password" required maxlength="303" autocomplete="off" spellcheck="false">
+      <p class="note">Der Schlüssel bleibt bis zum Beenden von Thunderbird im Arbeitsspeicher. Wenn du eine Prüfung startest, geht der ausgewählte Text direkt an OpenAI. Die Abrechnung läuft über dein API-Projekt.</p>
+      <div class="actions">
+        <button id="openai-save" type="submit" class="primary">API-Schlüssel für diese Sitzung hinterlegen</button>
+        <button id="openai-remove" type="button" hidden>API-Schlüssel entfernen</button>
+      </div>
+      <p id="openai-status" role="status" aria-live="polite"></p>
+    </form>
+    <details id="relay-settings">
+    <summary>Eigenen API-Dienst einrichten</summary>
+    <form id="settings">
+      <label for="endpoint">Anfrageadresse des Dienstes</label>
+      <input id="endpoint" type="url" required autocomplete="off" spellcheck="false">
+      <label for="code">Zugangscode</label>
+      <input id="code" type="password" required minlength="35" maxlength="89" autocomplete="off">
+      <p class="note">Speichere die Verbindung und bestätige anschließend die Freigabe in Thunderbird. Danach kannst du die Schreibunterstützung mit ChatGPT im Verfassen-Fenster öffnen.</p>
+      <div class="actions">
+        <button id="save" type="submit" class="primary" disabled>Verbindung speichern</button>
+        <button id="remove" type="button" hidden>Verbindung entfernen</button>
+      </div>
+    </form>
+    <p id="status" role="status" aria-live="polite"></p>
+    </details>
+  </main>
+</body>
+</html>
